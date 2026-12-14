@@ -3,7 +3,7 @@ export function reveal(root: HTMLElement) {
 	if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches)
 		return;
 	const items = root.querySelectorAll<HTMLElement>(
-		'.title, .portrait, .home .content, .card, article, .carousel, .project-row, .lab, .social-media-links li'
+		'.title, .portrait, .home .content, .card, article, .carousel, .social-media-links li'
 	);
 	const observer = new IntersectionObserver(
 		(entries) => {

@@ -42,23 +42,16 @@
 		<p>{project.implementation[lang]}</p>
 		<h2>{ru ? 'Результат' : 'Outcome'}</h2>
 		<p>{project.result[lang]}</p>
-		{#if project.repo}
-			{#key project.repo}<RepoStats repo={project.repo} pkg={project.pkg} {ru} />{/key}
-		{/if}
+		{#key project.repo}<RepoStats repo={project.repo} pkg={project.pkg} {ru} />{/key}
 		<div class="more">
-			{#if project.docs}<a href={project.docs} target="_blank" rel="noreferrer"
+			{#if project.docs}
+				<a href={project.docs} target="_blank" rel="noreferrer"
 					>{ru ? 'Документация' : 'Documentation'} ↗</a
-				>{/if}
-			{#if project.slug === 'tokenizer-changer'}<a href={root + '#tokenizer-section'}
-					>{ru ? 'Сравнить токенизаторы' : 'Compare tokenizers'} →</a
 				>
-			{:else if project.slug === 'reasoning-reliability'}<a href={root + '#publications-section'}
-					>{ru ? 'Исследования' : 'Research'} →</a
-				>
-			{:else if !project.repo}<a
-					href={'mailto:1kkiren@mail.ru?subject=' + encodeURIComponent(project.name)}
-					>{ru ? 'Обсудить проект' : 'Discuss this project'} ↗</a
-				>{/if}
+			{/if}
+			{#if project.slug === 'reasoning-reliability'}
+				<a href={root + '#publications-section'}>{ru ? 'Исследования' : 'Research'} →</a>
+			{/if}
 		</div>
 	</article>
 </div>

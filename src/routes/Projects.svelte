@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import type Carousel from 'bootstrap/js/dist/carousel';
-	import image4 from '$lib/images/image4.png';
-	import image6 from '$lib/images/image6.png';
+	import tokenizerPreview from '$lib/images/image4.png';
+	import CodePreview from './CodePreview.svelte';
 
 	import { page } from '$app/stores';
 	import { projects } from '$lib/projects';
@@ -31,57 +31,40 @@
 		role="region"
 	>
 		<div class="carousel-indicators">
-			<button
-				type="button"
-				data-bs-target="#carouselExampleDark"
-				data-bs-slide-to="0"
-				class="active"
-				aria-current="true"
-				aria-label="TokenizerChanger"
-			/>
-			<button
-				type="button"
-				data-bs-target="#carouselExampleDark"
-				data-bs-slide-to="1"
-				aria-label={ru ? 'Бот для календаря' : 'Calendar chatbot'}
-			/>
+			{#each projects as project, i}
+				<button
+					type="button"
+					data-bs-target="#carouselExampleDark"
+					data-bs-slide-to={i}
+					class:active={i === 0}
+					aria-current={i === 0 ? 'true' : undefined}
+					aria-label={project.name}
+				/>
+			{/each}
 		</div>
-
 		<div class="carousel-inner" aria-live="polite">
-			<div class="carousel-item active">
-				<img src={image4} class="d-block w-100" alt="" />
-				<div class="carousel-caption">
-					<h3><a href={base + 'tokenizer-changer'}>TokenizerChanger</a></h3>
-					<p>
-						{ru
-							? 'Открытая Python-библиотека для добавления, удаления и объединения токенов в токенизаторах Hugging Face.'
-							: 'Open-source Python library for adding, removing and merging tokens in existing Hugging Face tokenizers.'}
-					</p>
-					<p class="links">
-						<a href={base + 'tokenizer-changer'}>{ru ? 'О проекте' : 'View project'} →</a><span
-							>·</span
-						><a href="#tokenizer-section">{ru ? 'Демо' : 'Demo'}</a>
-					</p>
+			{#each projects as project, i}
+				<div class="carousel-item" class:active={i === 0}>
+					{#if project.slug === 'tokenizer-changer'}
+						<img src={tokenizerPreview} class="d-block w-100" alt="" />
+					{:else}
+						<CodePreview repo={project.repo} />
+					{/if}
+					<div class="carousel-caption">
+						<h3><a href={base + project.slug}>{project.name}</a></h3>
+						<p>{project.summary[ru ? 1 : 0]}</p>
+						<p class="links">
+							<a href={base + project.slug}>{ru ? 'О проекте' : 'View project'} →</a>
+							<span>·</span>
+							<a
+								href={'https://github.com/1kkiRen/' + project.repo}
+								target="_blank"
+								rel="noreferrer">GitHub ↗</a
+							>
+						</p>
+					</div>
 				</div>
-			</div>
-			<div class="carousel-item">
-				<img src={image6} class="d-block w-100" alt="" />
-				<div class="carousel-caption">
-					<h3><a href={base + 'calendar-chatbot'}>CRUD Calendar LLM Chatbot</a></h3>
-					<p>
-						{ru
-							? 'Telegram-бот для управления событиями календаря и подготовки обзоров новостей по заданной теме.'
-							: 'A Telegram bot that manages calendar events and summarizes recent news on a requested topic.'}
-					</p>
-					<p class="links">
-						<a href={base + 'calendar-chatbot'}>{ru ? 'О проекте' : 'View project'} →</a><span
-							>·</span
-						><a href="mailto:1kkiren@mail.ru?subject=Calendar%20LLM"
-							>{ru ? 'Запросить демо' : 'Request demo'}</a
-						>
-					</p>
-				</div>
-			</div>
+			{/each}
 		</div>
 		<button
 			class="carousel-control-prev"
@@ -107,8 +90,8 @@
 		{#each projects as project}
 			<article class="project-row">
 				<h3><a href={base + project.slug}>{project.name}<span aria-hidden="true">↗</span></a></h3>
-				<p>{project.summary[ru ? 1 : 0]}</p>
-				{#if project.repo}<RepoStats repo={project.repo} pkg={project.pkg} {ru} />{/if}
+				<p>{project.stack.join(' · ')}</p>
+				<RepoStats repo={project.repo} pkg={project.pkg} {ru} />
 			</article>
 		{/each}
 	</div>

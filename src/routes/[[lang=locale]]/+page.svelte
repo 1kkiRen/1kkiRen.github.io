@@ -12,8 +12,6 @@
 	import Publications from '../Publications.svelte';
 	import Education from '../Education.svelte';
 
-	import Teaching from '../Teaching.svelte';
-	import Tokenizer from '../Tokenizer.svelte';
 	import { reveal } from '$lib/reveal';
 	$: canonical = ru ? 'https://1kkiren.ru/ru' : 'https://1kkiren.ru/';
 	$: title = ru
@@ -47,11 +45,9 @@
 	<div class="fade-transition dark-to-light" />
 	<Experience />
 	<Projects />
-	<Tokenizer />
 	<div class="fade-transition light-to-dark" />
 	<Publications />
 	<div class="fade-transition dark-to-light" />
-	<Teaching />
 	<Education />
 	<div class="fade-transition light-to-dark" />
 	<Contact />

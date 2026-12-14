@@ -10,9 +10,7 @@
 		['skills', 'Skills', 'Навыки'],
 		['experience', 'Experience', 'Опыт'],
 		['projects', 'Projects', 'Проекты'],
-		['tokenizer', 'Demo', 'Демо'],
 		['publications', 'Publications', 'Статьи'],
-		['teaching', 'Teaching', 'Занятия'],
 		['education', 'Education', 'Образование'],
 		['contact', 'Contact', 'Контакты'],
 		['social-media', 'Social', 'Соцсети']

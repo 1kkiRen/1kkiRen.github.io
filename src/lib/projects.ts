@@ -7,7 +7,7 @@ export type Project = {
 	flow: Localized[];
 	implementation: Localized;
 	result: Localized;
-	repo?: string;
+	repo: string;
 	pkg?: string;
 	docs?: string;
 };
@@ -84,50 +84,6 @@ export const projects: Project[] = [
 		result: [
 			'I tested the implementation on Llama 3.2 1B and published the package as embdiv on PyPI. The library is under development.',
 			'Я проверил реализацию на Llama 3.2 1B и опубликовал пакет embdiv на PyPI. Библиотека находится в разработке.'
-		]
-	},
-	{
-		slug: 'calendar-chatbot',
-		name: 'CRUD Calendar LLM Chatbot',
-		stack: ['Telegram', 'LLM'],
-		summary: [
-			'Manage calendar events and request topical news summaries in Telegram.',
-			'Управление календарём и получение тематических сводок новостей в Telegram.'
-		],
-		flow: [
-			['Message', 'Сообщение'],
-			['Identify the request', 'Определение задачи'],
-			['Calendar or news', 'Календарь или новости']
-		],
-		implementation: [
-			'I built a Telegram bot for a client. It handles two kinds of requests in the same conversation. A calendar request creates, displays, edits or deletes events. A news request uses the topic in the message to prepare a summary.',
-			'Я разработал Telegram-бота на заказ. В одном диалоге он обрабатывает два типа запросов. Пользователь может создать, посмотреть, изменить или удалить событие в календаре. По запросу о новостях бот готовит сводку по указанной теме.'
-		],
-		result: [
-			'The user can change a meeting and catch up on recent news without leaving the chat. I can show the workflow in a demo.',
-			'Пользователь может перенести встречу и получить обзор свежих новостей прямо в чате. Работу бота можно посмотреть на демонстрации.'
-		]
-	},
-	{
-		slug: 'gpu-booking',
-		name: 'GPU Booking Service',
-		stack: ['Svelte', 'TypeScript', 'Firebase'],
-		summary: [
-			'A shared calendar for booking GPU servers without overlapping reservations.',
-			'Общий календарь для бронирования GPU-серверов без пересечений по времени.'
-		],
-		flow: [
-			['Select a GPU and time', 'Выбор GPU и времени'],
-			['Check availability', 'Проверка занятости'],
-			['Update calendar', 'Обновление календаря']
-		],
-		implementation: [
-			'I built the scheduling interface in Svelte and TypeScript and used Firebase to keep availability up to date. The service compares a requested time interval with existing bookings on the selected server.',
-			'Я разработал интерфейс на Svelte и TypeScript. Для обновления данных о занятости использовал Firebase. Сервис сверяет запрашиваемый интервал времени с существующими бронированиями выбранного сервера.'
-		],
-		result: [
-			'The team can see which servers are available in real time. If a requested slot conflicts with a booking, the service prevents the overlap.',
-			'Команда видит свободные серверы в реальном времени. Если выбранный интервал пересекается с существующей бронью, сервис предотвращает конфликт.'
 		]
 	}
 ];

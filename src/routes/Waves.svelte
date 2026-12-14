@@ -38,7 +38,7 @@
 
 		function draw(c: CanvasRenderingContext2D) {
 			c.clearRect(0, 0, width, height);
-			const menuSpace = width <= 1080 ? 173 : 64;
+			const menuSpace = width <= 1080 ? 150 : 64;
 			for (const star of stars) {
 				if (Math.abs(star.y - 0.5) * height < menuSpace) continue;
 				c.fillStyle = 'rgba(255,235,201,' + (0.13 + star.size * 0.48) + ')';

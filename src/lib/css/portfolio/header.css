@@ -235,7 +235,7 @@ ul {
 	nav {
 		width: min(88%, 36rem);
 		min-height: var(--bar);
-		transform: translateY(-6.3rem);
+		transform: translateY(-5rem);
 		gap: 0;
 	}
 	.compact nav {
@@ -254,7 +254,7 @@ ul {
 		position: absolute;
 		top: calc(100% + 0.85rem);
 		width: 100%;
-		grid-template-columns: 1fr 1fr 1.1fr;
+		grid-template-columns: 1.18fr 1fr auto;
 		gap: 0.4rem 0;
 		border: 0;
 		border-top: 1px solid #fff6ec38;
@@ -346,7 +346,7 @@ ul {
 }
 @media (max-height: 560px) and (max-width: 1080px) {
 	nav {
-		transform: translateY(-4.3rem);
+		transform: translateY(-3.4rem);
 	}
 	ul {
 		top: 100%;
