@@ -1,26 +1,25 @@
-<script lang="ts">
-	import cv from '$lib/files/CV.pdf';
-	import Arrow from './Arrow.svelte';
-	import Social from './Social.svelte';
-</script>
-
-<section id="contact-section" class="block" aria-labelledby="contact">
-	<div class="wrap">
-		<h2 id="contact">Get in touch</h2>
-		<a class="email" href="mailto:1kkiren@mail.ru">1kkiren@mail.ru <Arrow /></a>
-		<div class="contacts">
-			<Social />
-			<div class="links">
-				<a href={cv} download="Dmitrii_Kuzmin_CV_EN.pdf">CV in English ↓</a>
-				<a
-					href="https://github.com/1kkiRen/1kkiRen/raw/refs/heads/main/CV__Ru_.pdf"
-					data-sveltekit-reload>CV in Russian ↓</a
-				>
-			</div>
-		</div>
+<section class="contact" id="contact-section">
+	<div class="title">
+		<h2>Contact Me</h2>
+		<p>
+			Open to research collaborations and engineering roles in NLP, LLM fine-tuning, and tokenizer
+			work.
+		</p>
+	</div>
+	<div class="content">
+		<article>
+			<h3>Direct Email</h3>
+			<a class="btn" href="mailto:1kkiren@mail.ru?subject=Portfolio" id="email">1kkiren@mail.ru</a>
+		</article>
+		<article>
+			<h3>Portfolio</h3>
+			<a class="btn secondary" href="https://1kkiren.ru" target="_blank" rel="noreferrer"
+				>1kkiren.ru</a
+			>
+		</article>
 	</div>
 </section>
 
-<style lang="css">
+<style>
 	@import '$lib/css/portfolio/contact.css';
 </style>

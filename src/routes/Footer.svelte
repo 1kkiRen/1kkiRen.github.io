@@ -1,10 +1,7 @@
 <footer>
-	<div class="wrap">
-		<span>Dmitrii Kuzmin</span>
-		<a href="/#home-section">Back to top ↑</a>
-	</div>
+	<p>Created by Dmitrii Kuzmin</p>
 </footer>
 
-<style lang="css">
+<style>
 	@import '$lib/css/portfolio/footer.css';
 </style>
