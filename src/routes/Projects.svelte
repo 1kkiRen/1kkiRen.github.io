@@ -1,119 +1,55 @@
 <script lang="ts">
-	import image4 from '$lib/images/image4.png';
-	import image6 from '$lib/images/image6.png';
+	import Arrow from './Arrow.svelte';
 </script>
 
-<section class="projects" id="projects-section">
-	<div class="title">
-		<h2>My Projects</h2>
+<section class="tint block" id="projects-section" aria-labelledby="projects">
+	<div class="wrap">
+		<h2 id="projects">Selected projects</h2>
+		<div class="projects">
+			<article>
+				<p class="label">Python · Hugging Face</p>
+				<h3>TokenizerChanger</h3>
+				<p>
+					I built this library while adapting Llama to Russian. It lets you add, remove and merge
+					tokens in an existing tokenizer and inspect how those changes affect the vocabulary.
+				</p>
+				<div class="links">
+					<a href="https://github.com/1kkiRen/Tokenizer-Changer">GitHub <Arrow /></a>
+					<a href="https://pypi.org/project/tokenizerchanger/">PyPI <Arrow /></a>
+				</div>
+			</article>
+			<article>
+				<p class="label">Python · PyTorch</p>
+				<h3>Embeddings Division</h3>
+				<p>
+					An experimental library for splitting a language model’s embedding layer into separate
+					parts. I tested it on Llama-3.2-1B.
+				</p>
+				<div class="links">
+					<a href="https://github.com/1kkiRen/Embeddings-Division">GitHub <Arrow /></a>
+					<a href="https://pypi.org/project/embdiv/">PyPI <Arrow /></a>
+				</div>
+			</article>
+			<article>
+				<p class="label">Svelte · TypeScript · Firebase</p>
+				<h3>GPU Booking Service</h3>
+				<p>
+					A shared calendar for GPU servers. Researchers can see availability in real time, check
+					for overlapping reservations and manage their bookings.
+				</p>
+			</article>
+			<article>
+				<p class="label">Telegram · FastAPI</p>
+				<h3>Calendar assistant</h3>
+				<p>
+					A Telegram bot that lets users create, look up, edit and cancel calendar events in natural
+					language. It also summarizes recent news on a requested topic.
+				</p>
+			</article>
+		</div>
 	</div>
-	<div id="carouselExampleDark" class="carousel slide">
-		<div class="carousel-indicators">
-			<button
-				type="button"
-				data-bs-target="#carouselExampleDark"
-				data-bs-slide-to="0"
-				class="active"
-				aria-current="true"
-				aria-label="Slide 1"
-			/>
-			<button
-				type="button"
-				data-bs-target="#carouselExampleDark"
-				data-bs-slide-to="1"
-				aria-label="Slide 2"
-			/>
-		</div>
-
-		<div class="carousel-inner">
-			<div class="carousel-item active" data-bs-interval="10000">
-				<img src={image4} class="d-block w-100" alt="..." />
-				<div class="carousel-caption">
-					<h5>
-						<a href="https://github.com/1kkiRen/Tokenizer-Changer" target="_blank" rel="noreferrer"
-							>TokenizerChanger</a
-						>
-					</h5>
-					<p>
-						Open-source library for modifying existing tokenizer vocabularies (token deletion,
-						addition, merging).
-					</p>
-					<p class="links">
-						<a href="https://pypi.org/project/TokenizerChanger/" target="_blank" rel="noreferrer"
-							>PyPI</a
-						>
-						<span>·</span>
-						<a href="https://github.com/1kkiRen/Tokenizer-Changer" target="_blank" rel="noreferrer"
-							>GitHub</a
-						>
-					</p>
-				</div>
-			</div>
-			<div class="carousel-item">
-				<img src={image6} class="d-block w-100" alt="..." />
-				<div class="carousel-caption">
-					<h5>CRUD Calendar LLM Chatbot</h5>
-					<p>
-						Telegram chatbot acting as a calendar manager with up-to-date news summaries on a topic.
-					</p>
-					<p class="links">
-						<span
-							><a href="mailto:1kkiren@mail.ru?subject=Calendar%20LLM" rel="noreferrer"
-								>Request demo</a
-							></span
-						>
-					</p>
-				</div>
-			</div>
-		</div>
-		<button
-			class="carousel-control-prev"
-			type="button"
-			data-bs-target="#carouselExampleDark"
-			data-bs-slide="prev"
-		>
-			<span class="carousel-control-prev-icon" aria-hidden="true" />
-			<span class="visually-hidden">Previous</span>
-		</button>
-		<button
-			class="carousel-control-next"
-			type="button"
-			data-bs-target="#carouselExampleDark"
-			data-bs-slide="next"
-		>
-			<span class="carousel-control-next-icon" aria-hidden="true" />
-			<span class="visually-hidden">Next</span>
-		</button>
-	</div>
-	<!-- <div class="projects-list">
-		<div class="project">
-			<a href="https://github.com/1kkiRen/Sentimental-Classifier" style="text-decoration: none;">
-				<img src={image4} alt="Something went wrong" />
-				<div class="desc">
-					<h3>Sentimental Classifier</h3>
-					<p>Model that classify review by its tone.</p>
-				</div>
-			</a>
-		</div>
-		<div class="project">
-			<a href="https://github.com/1kkiRen/RPG" style="text-decoration: none;">
-				<img src={image5} alt="Something went wrong" />
-				<div class="desc">
-					<h3>RPG game</h3>
-					<p>Text RPG game on Blockchain written on Solidity</p>
-				</div>
-			</a>
-		</div>
-		<div class="project">
-			<img src={image6} alt="Something went wrong" />
-			<div class="desc">
-				<h3>VibeChecker</h3>
-				<p>Parsing comments from YouTube and making Sentimental Analysis.</p>
-			</div>
-		</div>
-	</div> -->
 </section>
 
-<style>
+<style lang="css">
 	@import '$lib/css/portfolio/projects.css';
 </style>

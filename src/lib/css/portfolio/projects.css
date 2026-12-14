@@ -1,67 +1,28 @@
 .projects {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 2.5rem 4rem;
+}
+
+article {
+	border-top: 1px solid #c7cfdf;
+	padding-top: 1.65rem;
 	display: flex;
 	flex-direction: column;
-	justify-content: space-evenly;
-	align-items: center;
-
-	width: 100%;
-	height: 100vh;
-
-	background-color: #fff6ec;
 }
 
-.title {
-	color: #1c2333;
-	font-size: 2rem;
-	font-weight: 600;
-	text-transform: uppercase;
-
-	margin-top: 3rem;
+h3 {
+	margin-block: 0.6rem 0.85rem;
 }
 
-.carousel-inner {
-	width: 70vw;
-	height: 60vh;
-
-	background-color: #1c2333;
+.links {
+	margin-top: auto;
+	padding-top: 1.1rem;
 }
 
-.carousel-item {
-	height: 100%;
-}
-
-.carousel-item img {
-	height: 100%;
-	object-fit: cover;
-}
-
-.carousel-caption {
-	background-color: rgba(0, 0, 0, 0.5);
-	border-radius: 5px;
-}
-
-.carousel-caption h5 a {
-	color: #fff6ec;
-	text-decoration: none;
-}
-
-.carousel-caption h5 a:hover {
-	color: #ffd6a0;
-}
-
-.carousel-caption .links {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.4rem;
-	margin-top: 0.5rem;
-}
-
-.carousel-caption .links a {
-	color: #ffd6a0;
-	font-weight: 600;
-	text-decoration: none;
-}
-
-.carousel-caption .links a:hover {
-	text-decoration: underline;
+@media (max-width: 760px) {
+	.projects {
+		grid-template-columns: 1fr;
+		gap: 2rem;
+	}
 }

@@ -13,7 +13,7 @@ const config = {
 			base: dev ? '' : process.env.BASE_PATH
 		},
 
-		adapter: adapter()
+		adapter: adapter({ runtime: 'nodejs24.x' })
 	}
 };
 

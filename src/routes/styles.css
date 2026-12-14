@@ -1,38 +1,126 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat&display=swap');
+:root {
+	--ink: #142037;
+	--secondary: #455369;
+	--muted: #56657b;
+	--blue: #244edc;
+	--paper: #fcfcfa;
+	--tint: #f0f3f9;
+	--line: #d7dce5;
+	--mono: 'Fira Mono', monospace;
+	--gutter: clamp(1.25rem, 6vw, 6rem);
+	--gap: clamp(3.5rem, 6.5vw, 6rem);
+	font-family: 'Inter Variable', Arial, sans-serif;
+	background: var(--paper);
+	color: var(--ink);
+	line-height: 1.65;
+	-webkit-font-smoothing: antialiased;
+}
 
 * {
-	margin: 0;
-	padding: 0;
 	box-sizing: border-box;
-	font-family: 'Montserrat', sans-serif;
 }
 
-html {
-	scroll-behavior: smooth;
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+figure,
+dl,
+dd {
+	margin: 0;
 }
 
-.fade-transition {
-	width: 100%;
-	height: clamp(1rem, 5vh, 5rem);
-	background: transparent;
+h1,
+h2,
+h3 {
+	line-height: 1.18;
+	text-wrap: balance;
 }
 
-.fade-transition.dark-to-light {
-	background: linear-gradient(
-		180deg,
-		#1c2333 0%,
-		/* #252c3f 50%, */
-		/* #3a4258 75%, */
-		#fff6ec 100%
-	);
+h2 {
+	font-size: clamp(2rem, 3.2vw, 2.85rem);
+	font-weight: 650;
+	letter-spacing: -0.05em;
+	margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
 }
 
-.fade-transition.light-to-dark {
-	background: linear-gradient(
-		180deg,
-		#fff6ec 0%,
-		/* #ede4d8 50%, */
-		/* #4a5167 75%, */
-		#1c2333 100%
-	);
+h3 {
+	font-size: clamp(1.25rem, 2vw, 1.5rem);
+	font-weight: 640;
+	letter-spacing: -0.03em;
+	line-height: 1.28;
+}
+
+p,
+dd {
+	color: var(--secondary);
+	text-wrap: pretty;
+}
+
+a {
+	color: var(--blue);
+	text-underline-offset: 0.21em;
+	text-decoration-thickness: 1px;
+}
+
+a:hover {
+	color: var(--ink);
+}
+
+:focus-visible {
+	outline: 3px solid #ec8d14;
+	outline-offset: 4px;
+}
+
+::selection {
+	background: #c9d6ff;
+	color: #102143;
+}
+
+.wrap {
+	width: min(68rem, 100% - var(--gutter) * 2);
+	margin-inline: auto;
+}
+
+.block {
+	padding-block: var(--gap);
+}
+
+.tint {
+	background: var(--tint);
+}
+
+.label {
+	font: 400 0.825rem/1.5 var(--mono);
+	text-transform: uppercase;
+	color: var(--blue);
+	letter-spacing: 0.055em;
+}
+
+.links {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem 1.4rem;
+	flex-wrap: wrap;
+}
+
+.links a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.32rem;
+	font-weight: 570;
+	text-decoration: none;
+	font-size: 0.96rem;
+}
+
+.links a:hover {
+	text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
 }
