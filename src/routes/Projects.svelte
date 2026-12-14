@@ -1,13 +1,30 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import type Carousel from 'bootstrap/js/dist/carousel';
 	import image4 from '$lib/images/image4.png';
 	import image6 from '$lib/images/image6.png';
+
+	let slides: HTMLDivElement;
+	onMount(() => {
+		let carousel: Carousel | undefined;
+		import('bootstrap/js/dist/carousel').then(({ default: Slider }) => {
+			if (slides?.isConnected) carousel = Slider.getOrCreateInstance(slides);
+		});
+		return () => carousel?.dispose();
+	});
 </script>
 
 <section class="projects" id="projects-section">
 	<div class="title">
 		<h2>My Projects</h2>
 	</div>
-	<div id="carouselExampleDark" class="carousel slide">
+	<div
+		bind:this={slides}
+		id="carouselExampleDark"
+		class="carousel slide"
+		aria-label="Project gallery"
+		role="region"
+	>
 		<div class="carousel-indicators">
 			<button
 				type="button"
@@ -15,25 +32,25 @@
 				data-bs-slide-to="0"
 				class="active"
 				aria-current="true"
-				aria-label="Slide 1"
+				aria-label="TokenizerChanger"
 			/>
 			<button
 				type="button"
 				data-bs-target="#carouselExampleDark"
 				data-bs-slide-to="1"
-				aria-label="Slide 2"
+				aria-label="Calendar chatbot"
 			/>
 		</div>
 
-		<div class="carousel-inner">
-			<div class="carousel-item active" data-bs-interval="10000">
+		<div class="carousel-inner" aria-live="polite">
+			<div class="carousel-item active">
 				<img src={image4} class="d-block w-100" alt="" />
 				<div class="carousel-caption">
-					<h5>
+					<h3>
 						<a href="https://github.com/1kkiRen/Tokenizer-Changer" target="_blank" rel="noreferrer"
 							>TokenizerChanger</a
 						>
-					</h5>
+					</h3>
 					<p>
 						Open-source Python library for adding, removing and merging tokens in existing Hugging
 						Face tokenizers.
@@ -52,7 +69,7 @@
 			<div class="carousel-item">
 				<img src={image6} class="d-block w-100" alt="" />
 				<div class="carousel-caption">
-					<h5>CRUD Calendar LLM Chatbot</h5>
+					<h3>CRUD Calendar LLM Chatbot</h3>
 					<p>
 						A Telegram bot that manages calendar events and summarizes recent news on a requested
 						topic.

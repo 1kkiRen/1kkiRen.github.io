@@ -1,34 +1,292 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat&display=swap');
-
-* {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
-	font-family: 'Montserrat', sans-serif;
+:root {
+	--navy: #1c2333;
+	--cream: #fff6ec;
+	--gold: #ffd29a;
+	--bronze: #92551d;
+	--slate: #495467;
+	--pale: #d3dae6;
+	--bar: clamp(4.5rem, 10.5vh, 5.75rem);
+	--gutter: max(6vw, (100% - 72rem) / 2);
+	--space: clamp(4rem, 7vw, 7rem);
+	--radius: 0.9rem;
+	--bs-body-font-family: 'Montserrat Variable', Montserrat, sans-serif;
 }
 
 html {
 	scroll-behavior: smooth;
 }
 
-.fade-transition {
+body {
+	margin: 0;
+	background: var(--navy);
+	line-height: 1.65;
+	-webkit-font-smoothing: antialiased;
+}
+
+.portfolio {
+	background: var(--cream);
+	color: var(--navy);
+	overflow-wrap: break-word;
+}
+
+.cover-spacer {
+	height: clamp(6rem, 18svh, 12rem);
+	background: var(--navy);
+}
+
+.portfolio section {
+	padding: var(--space) var(--gutter);
+	scroll-margin-top: var(--bar);
+}
+
+.portfolio :is(.home, .skills, .publications, .contact) {
+	background-color: var(--navy);
+	color: var(--cream);
+}
+
+.portfolio :is(.home, .about, .skills, .projects, .education) {
+	min-height: calc(100svh - var(--bar));
+}
+
+.portfolio :is(h1, h2, h3, p, ul) {
+	margin-bottom: 0;
+}
+
+.portfolio h2 {
+	font-size: clamp(1.8rem, 3.1vw, 2.7rem);
+	letter-spacing: -0.035em;
+	font-weight: 640;
+}
+
+.portfolio h2::after {
+	content: '';
+	display: block;
+	width: 2.6rem;
+	height: 3px;
+	margin-top: 1.05rem;
+	border-radius: 2px;
+	background: #cc884e;
+}
+
+.portfolio :is(.skills, .contact, .publications) h2::after {
+	background: var(--gold);
+}
+
+.portfolio h3 {
+	font-size: clamp(1.12rem, 1.55vw, 1.38rem);
+	font-weight: 610;
+	line-height: 1.4;
+	letter-spacing: -0.022em;
+}
+
+.portfolio .title p {
+	font-size: clamp(1rem, 1.32vw, 1.16rem);
+	font-weight: 440;
+	line-height: 1.76;
+	margin-top: 1.25rem;
+	color: var(--slate);
+	text-wrap: pretty;
+}
+
+.portfolio :is(.skills, .contact, .publications) .title p {
+	color: var(--pale);
+}
+
+.portfolio :is(.experience, .projects, .publications, .education, .contact) {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: clamp(2rem, 3.3vw, 3rem);
+}
+
+.portfolio :is(.experience, .projects, .publications, .education, .contact) .title {
+	text-align: center;
+	max-width: 46rem;
+}
+
+.portfolio :is(.experience, .projects, .publications, .education, .contact) .title h2::after {
+	margin-inline: auto;
+}
+
+.portfolio :is(.home, .about) {
+	display: grid;
+	grid-template-columns: 1.25fr 1fr;
+	gap: clamp(2.5rem, 6vw, 6rem);
+	align-items: center;
+}
+
+.home .actions,
+.skills .cv {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.85rem;
+	margin-top: 2.15rem;
+}
+
+.portrait {
+	position: relative;
+	justify-self: center;
+	width: min(94%, 24rem, max(17rem, 43vh));
+}
+
+.portrait::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: var(--radius);
+	border: 1px solid var(--gold);
+	opacity: 0.65;
+	transform: translate(1rem, 1rem);
+	transition: transform 0.45s;
+}
+
+.portrait img {
+	position: relative;
+	display: block;
 	width: 100%;
-	height: clamp(1rem, 5vh, 5rem);
-	background: transparent;
+	height: auto;
+	border-radius: var(--radius);
+	box-shadow: 0 1.2rem 3rem #0d111c35;
+	transition: transform 0.45s;
 }
 
+.portrait:hover::before {
+	transform: translate(0.7rem, 0.7rem);
+}
+.portrait:hover img {
+	transform: translate(-0.25rem, -0.25rem);
+}
+
+.skills .card,
+.papers article,
+.contact article {
+	padding: clamp(1.35rem, 1.85vw, 1.85rem);
+	color: var(--cream);
+	border: 1px solid #fff6ec26;
+	border-radius: var(--radius);
+	background-color: #ffffff0c;
+	transition: transform 0.3s, border-color 0.3s, background-color 0.3s;
+}
+
+.skills .card:hover,
+.papers article:hover,
+.contact article:hover {
+	transform: translateY(-4px);
+	border-color: #ffd29a70;
+	background-color: #ffffff12;
+}
+
+.portfolio :is(.experience, .education, .publications) .meta {
+	display: block;
+	font-size: 0.92rem;
+	font-weight: 550;
+	margin-top: 0.55rem;
+}
+
+.portfolio :is(.experience .timeline, .education .content) {
+	display: grid;
+	width: min(100%, 60rem);
+	gap: 1.5rem;
+}
+
+.portfolio :is(.experience, .education) article {
+	position: relative;
+	background-color: #fffcf9;
+	border: 1px solid #ebdbcb;
+	border-radius: var(--radius);
+	padding: clamp(1.3rem, 3vw, 2.1rem);
+	box-shadow: 0 0.55rem 1.6rem #3623100a;
+	transition: box-shadow 0.35s;
+}
+
+.portfolio :is(.experience, .education) article:hover {
+	box-shadow: 0 0.8rem 1.7rem #36231016;
+}
+.portfolio :is(.experience, .education) .meta {
+	color: var(--bronze);
+}
+.portfolio :is(.experience, .education) ul {
+	color: var(--slate);
+	padding-left: 1.25rem;
+	margin-top: 1.05rem;
+}
+
+.portfolio :is(.experience, .education) li::marker {
+	color: #b7753b;
+}
+.portfolio :is(.experience, .education) li + li {
+	margin-top: 0.45rem;
+}
+.portfolio .links a {
+	color: var(--gold);
+	font-weight: 570;
+}
+.portfolio .links a:hover {
+	color: var(--cream);
+}
+
+.portfolio .btn {
+	display: inline-flex;
+	gap: 0.65rem;
+	align-items: center;
+	justify-content: center;
+	min-height: 3rem;
+	padding: 0.72rem 1.3rem;
+	font-size: 0.93rem;
+	font-weight: 590;
+	border: 1px solid #fff6ec80;
+	border-radius: 0.5rem;
+	color: var(--cream);
+	text-decoration: none;
+	transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.portfolio .btn.primary {
+	color: var(--navy);
+	border-color: var(--gold);
+	background-color: var(--gold);
+}
+
+.portfolio .btn:hover {
+	color: var(--navy);
+	background: var(--cream);
+	border-color: var(--cream);
+	transform: translateY(-2px);
+}
+
+.portfolio a {
+	text-underline-offset: 0.24em;
+}
+:is(a, button):focus-visible {
+	outline: 3px solid #df933a;
+	outline-offset: 4px;
+}
+
+.fade-transition {
+	height: clamp(2rem, 5vh, 5rem);
+}
 .fade-transition.dark-to-light {
-	background: linear-gradient(
-		180deg,
-		#1c2333 0%,
-		/* #252c3f 50%, */ /* #3a4258 75%, */ #fff6ec 100%
-	);
+	background: linear-gradient(var(--navy), var(--cream));
+}
+.fade-transition.light-to-dark {
+	background: linear-gradient(var(--cream), var(--navy));
 }
 
-.fade-transition.light-to-dark {
-	background: linear-gradient(
-		180deg,
-		#fff6ec 0%,
-		/* #ede4d8 50%, */ /* #4a5167 75%, */ #1c2333 100%
-	);
+@media (max-width: 920px) {
+	:root {
+		--bar: 4.25rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	.portfolio *,
+	.portfolio *::before,
+	.portfolio *::after {
+		transition: none !important;
+		animation: none !important;
+	}
 }

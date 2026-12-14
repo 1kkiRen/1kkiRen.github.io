@@ -1,118 +1,36 @@
-.experience {
-	width: 100%;
-	min-height: 100vh;
-	padding: 6rem 9rem;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 3rem;
-	background-color: #fff6ec;
-}
-
-.experience .title {
-	width: 100%;
-	max-width: 960px;
-	text-align: center;
-}
-
-.experience .title h2 {
-	color: #1c2333;
-	font-size: 2rem;
-	font-weight: 600;
-	text-transform: uppercase;
-	margin-bottom: 0.75rem;
-}
-
-.experience .title p {
-	color: #1c2333;
-	font-size: 1.1rem;
-	font-weight: 500;
-}
-
 .experience .timeline {
-	width: 100%;
-	max-width: 960px;
-	display: flex;
-	flex-direction: column;
-	gap: 1.75rem;
+	position: relative;
+	padding-left: 2rem;
 }
 
-.experience article {
-	background-color: #ffffff;
-	border-left: 4px solid #1c2333;
-	padding: 1.5rem 2rem;
-	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-	border-radius: 10px;
+.timeline::before {
+	content: '';
+	position: absolute;
+	left: 0.4rem;
+	top: 2.8rem;
+	bottom: 0;
+	width: 1px;
+	background: linear-gradient(#cda679 95%, transparent);
 }
 
-.experience article header {
-	display: flex;
-	flex-direction: column;
-	gap: 0.35rem;
-	margin-bottom: 1rem;
+.timeline article::before {
+	content: '';
+	position: absolute;
+	left: calc(-1.6rem - 0.46rem - 1px);
+	top: 2.35rem;
+	width: 0.92rem;
+	height: 0.92rem;
+	border-radius: 50%;
+	background: var(--navy);
+	box-shadow: 0 0 0 4px var(--cream), 0 0 0 5px #cda679;
 }
 
-.experience article h3 {
-	color: #1c2333;
-	font-size: 1.25rem;
-	font-weight: 600;
-	line-height: 1.4;
-}
-
-.experience article .meta {
-	color: #53606f;
-	font-size: 0.95rem;
-	font-weight: 500;
-}
-
-.experience article ul {
-	list-style: disc;
-	margin-left: 1.5rem;
-	display: flex;
-	flex-direction: column;
-	gap: 0.5rem;
-}
-
-.experience article li {
-	color: #1c2333;
-	font-size: 1.05rem;
-	line-height: 1.5;
-}
-
-@media screen and (max-width: 1024px) {
-	.experience {
-		padding: 5rem 4rem;
+@media (max-width: 640px) {
+	.experience .timeline {
+		padding-left: 0;
 	}
-}
-
-@media screen and (max-width: 768px) {
-	.experience {
-		padding: 4rem 2.5rem;
-	}
-
-	.experience article {
-		padding: 1.5rem;
-	}
-
-	.experience article ul {
-		margin-left: 1.25rem;
-	}
-}
-
-@media screen and (max-width: 520px) {
-	.experience {
-		padding: 3.5rem 1.5rem;
-	}
-
-	.experience .title h2 {
-		font-size: 1.6rem;
-	}
-
-	.experience article h3 {
-		font-size: 1.1rem;
-	}
-
-	.experience article li {
-		font-size: 0.95rem;
+	.timeline::before,
+	.timeline article::before {
+		display: none;
 	}
 }

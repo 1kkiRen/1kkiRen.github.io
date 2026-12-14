@@ -1,158 +1,16 @@
-.about {
-	width: 100%;
-	height: 100vh;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	padding: 0 9rem;
-	background-color: #fff6ec;
+.about .portrait {
+	width: min(94%, 28rem);
 }
 
-.about .title {
-	width: 100%;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
+.about .portrait::before {
+	border-color: var(--bronze);
 }
 
-.about .title h2 {
-	color: #1c2333;
-	font-size: 2rem;
-	font-weight: 600;
-	text-transform: uppercase;
+.about .portrait img {
+	box-shadow: 0 1.2rem 3rem #38271622;
 }
 
-.about .title p {
-	color: #1c2333;
-	font-size: 1.2rem;
-	font-weight: 500;
-	margin-bottom: 2rem;
-}
-
-.about .content {
-	width: 100%;
-	height: 100%;
-	display: flex;
-	justify-content: center;
-	flex-direction: column;
-	align-items: center;
-}
-
-.about .content .image {
-	width: 50%;
-
-	display: flex;
-	justify-content: center;
-	align-items: center;
-}
-
-.about .content .image img {
-	width: 100%;
-	height: 100%;
-	object-fit: scale-down;
-	box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
-	transition: all 0.3s ease-in-out;
-}
-
-.about .content .image img:hover {
-	box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
-}
-
-.about .content .text {
-	width: 50%;
-	display: flex;
-	justify-content: center;
-	align-items: flex-start;
-	flex-direction: column;
-}
-
-.about .content .text h2 {
-	color: #1c2333;
-	font-size: 1.5rem;
-	font-weight: 600;
-}
-
-.about .content .text p {
-	color: #1c2333;
-	font-size: 1.2rem;
-	font-weight: 500;
-	margin-bottom: 1rem;
-}
-
-@media screen and (max-width: 1024px) {
-	.about {
-		padding: 0 5rem;
-	}
-	.about .content .image {
-		width: 60%;
-	}
-	.about .content .text {
-		width: 40%;
-	}
-}
-
-@media screen and (max-width: 768px) {
-	.about {
-		padding: 0 3rem;
-	}
-	.about .content .image {
-		width: 70%;
-	}
-	.about .content .text {
-		width: 30%;
-	}
-}
-
-@media screen and (max-width: 480px) {
-	.about {
-		padding: 0 1rem;
-	}
-	.about .title {
-		width: 100%;
-	}
-	.about .title h2 {
-		font-size: 1.5rem;
-	}
-	.about .title p {
-		font-size: 1rem;
-	}
-	.about .content {
-		width: 100%;
-		height: 100%;
-	}
-	.about .content .image {
-		width: 100%;
-	}
-	.about .content .text {
-		width: 100%;
-	}
-	.about .content .text h2 {
-		font-size: 1.2rem;
-	}
-	.about .content .text p {
-		font-size: 1rem;
-	}
-}
-
-@media screen and (max-width: 790px) {
-	.about {
-		flex-direction: column;
-		justify-content: center;
-		height: auto;
-		min-height: 100vh;
-		padding: max(14vh, 6rem) 1.5rem 3rem;
-	}
-
-	.about .title {
-		margin-top: 0;
-	}
-
-	.about .title p {
-		font-size: 1rem;
-		margin-bottom: 1.25rem;
-	}
-
-	.about .content .image {
-		max-width: 18rem;
-	}
+.about strong {
+	font-weight: 610;
+	color: var(--navy);
 }

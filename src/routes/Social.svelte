@@ -11,13 +11,17 @@
 		</div>
 		<ul class="social-media-links">
 			<li class="github" id="gh-link">
-				<a href="https://github.com/1kkiRen"><img src={github_logo} alt="GitHub" /></a>
+				<a href="https://github.com/1kkiRen"
+					><img src={github_logo} width="50" height="50" alt="" />GitHub</a
+				>
 			</li>
 			<li class="telegram" id="tg-link">
-				<a href="https://t.me/ikkiren"><img src={telegram_logo} alt="Telegram" /></a>
+				<a href="https://t.me/ikkiren"
+					><img src={telegram_logo} width="50" height="50" alt="" />Telegram</a
+				>
 			</li>
 			<li class="vk" id="vk-link">
-				<a href="https://vk.com/1kkiren"><img src={vk_logo} alt="VK" /></a>
+				<a href="https://vk.com/1kkiren"><img src={vk_logo} width="50" height="50" alt="" />VK</a>
 			</li>
 		</ul>
 	</div>

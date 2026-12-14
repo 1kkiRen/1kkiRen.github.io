@@ -6,9 +6,9 @@
 	<div class="title">
 		<h2>About Me</h2>
 		<p>
-			I build platforms for AI agents at MIPT and study how language models process different
-			languages as an NLP Research Intern at MBZUAI. I also teach practical machine learning and
-			deep learning at Innopolis University.
+			I build platforms for AI agents at <strong>MIPT</strong> and study how language models process
+			different languages as an NLP Research Intern at <strong>MBZUAI</strong>. I also teach
+			practical machine learning and deep learning at <strong>Innopolis University</strong>.
 		</p>
 		<p>
 			My research focuses on adapting tokenizers to new languages and detecting mistakes in
@@ -16,10 +16,8 @@
 			Mathematics.
 		</p>
 	</div>
-	<div class="content">
-		<div class="image">
-			<img src={image2} alt="Dmitrii Kuzmin" />
-		</div>
+	<div class="portrait">
+		<img width="3456" height="2666" loading="lazy" src={image2} alt="Dmitrii Kuzmin" />
 	</div>
 </section>
 

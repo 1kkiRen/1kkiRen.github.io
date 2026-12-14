@@ -9,12 +9,14 @@
 	<div class="content">
 		<article>
 			<h3>Direct Email</h3>
-			<a class="btn" href="mailto:1kkiren@mail.ru?subject=Portfolio" id="email">1kkiren@mail.ru</a>
+			<a class="btn primary" href="mailto:1kkiren@mail.ru?subject=Portfolio" id="email"
+				>1kkiren@mail.ru</a
+			>
 		</article>
 		<article>
-			<h3>Portfolio</h3>
-			<a class="btn secondary" href="https://1kkiren.ru" target="_blank" rel="noreferrer"
-				>1kkiren.ru</a
+			<h3>Telegram</h3>
+			<a class="btn secondary" href="https://t.me/ikkiren" target="_blank" rel="noreferrer"
+				>@ikkiren</a
 			>
 		</article>
 	</div>

@@ -1,11 +1,14 @@
 <script lang="ts">
+	import 'bootstrap/dist/css/bootstrap.min.css';
+	import '@fontsource-variable/montserrat';
 	import Footer from './Footer.svelte';
 	import './styles.css';
 </script>
 
 <svelte:head>
 	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="theme-color" content="#1c2333" />
 	<meta
 		name="keywords"
 		content="Dmitrii Kuzmin, 1kkiRen, NLP, machine learning, tokenization, MIPT, MBZUAI"
@@ -14,12 +17,8 @@
 </svelte:head>
 
 <div class="app">
-	<main>
+	<main id="top">
 		<slot />
 	</main>
 	<Footer />
 </div>
-
-<style>
-	@import '$lib/css/portfolio/footer.css';
-</style>

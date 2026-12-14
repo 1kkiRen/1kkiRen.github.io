@@ -10,26 +10,9 @@
 	import Publications from './Publications.svelte';
 	import Education from './Education.svelte';
 
-	import { onMount } from 'svelte';
-
 	const title = 'Dmitrii Kuzmin — NLP Engineer & Researcher';
 	const description =
 		'AI agent platforms at MIPT, multilingual tokenization at MBZUAI and machine learning teaching at Innopolis University. Research papers, open-source software and CV.';
-
-	onMount(() => {
-		const header = document.getElementById('container-header');
-		const navbar = header?.querySelector('nav');
-		if (!header || !navbar) return;
-		const updateHeader = () => {
-			const scrolled = window.scrollY > 0;
-			header.style.height = scrolled ? '11.5vh' : '100vh';
-			navbar.style.marginLeft = scrolled ? '1vw' : '20vw';
-		};
-
-		updateHeader();
-		window.addEventListener('scroll', updateHeader);
-		return () => window.removeEventListener('scroll', updateHeader);
-	});
 </script>
 
 <svelte:head>
@@ -42,11 +25,9 @@
 	<meta property="og:url" content="https://1kkiren.ru/" />
 </svelte:head>
 
-<section>
-	<!-- <div style="height: 45vh; background-color: #1c2333;" /> -->
+<div class="portfolio">
 	<Header />
-	<div style="height: 100vh; background-color: #1c2333;" />
-
+	<div class="cover-spacer" aria-hidden="true" />
 	<Home />
 	<div class="fade-transition dark-to-light" />
 	<About />
@@ -63,4 +44,4 @@
 	<Contact />
 	<div class="fade-transition dark-to-light" />
 	<Social />
-</section>
+</div>
