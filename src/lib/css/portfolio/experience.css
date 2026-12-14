@@ -1,36 +1,58 @@
 .experience .timeline {
 	position: relative;
-	padding-left: 2rem;
+	--rail: 2rem;
+	padding-left: var(--rail);
 }
-
-.timeline::before {
+.timeline::before,
+.timeline::after {
 	content: '';
 	position: absolute;
-	left: 0.4rem;
-	top: 2.8rem;
+	left: 0.36rem;
+	top: 44px;
 	bottom: 0;
-	width: 1px;
-	background: linear-gradient(#cda679 95%, transparent);
+	width: 2px;
+	background: #e7d8c8;
 }
-
+.timeline::after {
+	transform-origin: top;
+	transform: scaleY(var(--fill, 0));
+	background: linear-gradient(#d08a45, #975626);
+}
 .timeline article::before {
 	content: '';
 	position: absolute;
-	left: calc(-1.6rem - 0.46rem - 1px);
-	top: 2.35rem;
+	z-index: 1;
+	left: calc(0.4rem - var(--rail) - 0.46rem - 1px);
+	top: calc(43px - 0.46rem);
 	width: 0.92rem;
 	height: 0.92rem;
 	border-radius: 50%;
-	background: var(--navy);
+	background: var(--cream);
 	box-shadow: 0 0 0 4px var(--cream), 0 0 0 5px #cda679;
+	transition: background-color 0.4s, box-shadow 0.4s;
 }
-
+.timeline article.reached::before {
+	background: var(--navy);
+	box-shadow: 0 0 0 3px var(--cream), 0 0 0 5px #c5894f;
+}
 @media (max-width: 640px) {
 	.experience .timeline {
-		padding-left: 0;
+		--rail: 1.55rem;
 	}
-	.timeline::before,
+	.portfolio .experience article {
+		padding: 1.15rem;
+	}
 	.timeline article::before {
+		scale: 0.78;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.timeline::after {
 		display: none;
+	}
+	.timeline article::before,
+	.timeline article.reached::before {
+		background: var(--navy);
+		box-shadow: 0 0 0 3px var(--cream), 0 0 0 4px #cda679;
 	}
 }

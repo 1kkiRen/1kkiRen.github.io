@@ -78,19 +78,6 @@
 .projects .carousel-indicators button {
 	background-color: var(--gold);
 }
-.projects .other-projects {
-	color: var(--slate);
-	text-align: center;
-	max-width: 53rem;
-	line-height: 1.8;
-	text-wrap: pretty;
-}
-
-.projects .other-projects a {
-	color: var(--bronze);
-	font-weight: 580;
-}
-
 @media (max-width: 650px) {
 	.projects .carousel-item {
 		height: 26.5rem;
@@ -110,7 +97,53 @@
 		height: 35%;
 		width: 19%;
 	}
-	.projects .other-projects {
-		text-align: left;
+}
+.projects .catalog {
+	width: min(100%, 60rem);
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 2.5rem;
+}
+.projects .project-row {
+	padding: 1.55rem 0;
+	border-top: 1px solid #d5c6b5;
+}
+.project-row h3 a {
+	display: flex;
+	gap: 0.45rem;
+	align-items: center;
+	justify-content: space-between;
+}
+.project-row h3 span {
+	color: var(--bronze);
+	transition: transform 0.28s;
+}
+.project-row h3 a:hover span {
+	transform: translate(3px, -3px);
+}
+.projects .project-row p {
+	margin: 0.65rem 0 0.85rem;
+	color: var(--slate);
+}
+.project-row:first-child {
+	grid-column: 1 / -1;
+}
+@media (max-width: 740px) {
+	.projects .catalog {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+@media (max-width: 360px) {
+	.projects .carousel-item {
+		height: 29rem;
+	}
+	.projects .carousel-item img {
+		height: 45%;
+	}
+	.projects .carousel-caption {
+		font-size: 0.875rem;
+	}
+	.projects .carousel-caption h3 {
+		font-size: 1.19rem;
 	}
 }

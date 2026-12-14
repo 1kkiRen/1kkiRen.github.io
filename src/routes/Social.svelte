@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { page } from '$app/stores';
+	$: ru = $page.params.lang === 'ru';
 	import github_logo from '$lib/images/github.png';
 	import telegram_logo from '$lib/images/telegram.png';
 	import vk_logo from '$lib/images/vk.png';
@@ -7,7 +9,7 @@
 <section class="social-media" id="social-media-section">
 	<div class="content">
 		<div class="title">
-			<h2>Social Links</h2>
+			<h2>{ru ? 'Социальные сети' : 'Social Links'}</h2>
 		</div>
 		<ul class="social-media-links">
 			<li class="github" id="gh-link">

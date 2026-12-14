@@ -22,3 +22,6 @@
 	gap: 0.6rem;
 	flex-wrap: wrap;
 }
+.papers .links {
+	align-items: center;
+}

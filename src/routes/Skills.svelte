@@ -1,22 +1,30 @@
 <script lang="ts">
+	import { page } from '$app/stores';
+	$: ru = $page.params.lang === 'ru';
+	import CVRu from '$lib/files/CV_RU.pdf';
 	import CV from '$lib/files/CV.pdf';
 </script>
 
 <section class="skills" id="skills-section">
 	<div class="title">
-		<h2>My Skills</h2>
-		<p>I fine-tune language models, build tools for AI agents and deploy models on GPU clusters.</p>
+		<h2>{ru ? 'Навыки' : 'My Skills'}</h2>
+		<p>
+			{ru
+				? 'Дообучаю языковые модели, создаю инструменты для ИИ-агентов и разворачиваю модели на GPU-кластерах.'
+				: 'I fine-tune language models, build tools for AI agents and deploy models on GPU clusters.'}
+		</p>
 		<div class="cv">
 			<a
 				class="btn primary"
 				href={CV}
 				download="Dmitrii_Kuzmin_CV_EN.pdf"
-				aria-label="Download CV in English">CV (EN)</a
+				aria-label={ru ? 'Скачать резюме на английском' : 'Download CV in English'}>CV (EN)</a
 			>
 			<a
 				class="btn"
-				href="https://github.com/1kkiRen/1kkiRen/raw/refs/heads/main/CV__Ru_.pdf"
-				aria-label="Download CV in Russian">CV (RU)</a
+				href={CVRu}
+				download="Dmitrii_Kuzmin_CV_RU.pdf"
+				aria-label={ru ? 'Скачать резюме на русском' : 'Download CV in Russian'}>CV (RU)</a
 			>
 		</div>
 	</div>
@@ -26,49 +34,55 @@
 			<ul>
 				<li>PyTorch, Hugging Face Transformers</li>
 				<li>PEFT (LoRA / QLoRA), SFT</li>
-				<li>Tokenization (BPE, SentencePiece)</li>
-				<li>vLLM, Triton inference</li>
+				<li>{ru ? 'Токенизация (BPE, SentencePiece)' : 'Tokenization (BPE, SentencePiece)'}</li>
+				<li>{ru ? 'Инференс с vLLM и Triton' : 'vLLM, Triton inference'}</li>
 			</ul>
 		</div>
 		<div class="card">
-			<h3>Agentic &amp; RAG</h3>
+			<h3>{ru ? 'ИИ-агенты и RAG' : 'Agentic & RAG'}</h3>
 			<ul>
 				<li>LangChain, LangGraph</li>
-				<li>LiteLLM routing across providers</li>
-				<li>Pydantic data models</li>
-				<li>Qdrant vector store</li>
+				<li>{ru ? 'Маршрутизация запросов через LiteLLM' : 'LiteLLM routing across providers'}</li>
+				<li>{ru ? 'Модели данных Pydantic' : 'Pydantic data models'}</li>
+				<li>{ru ? 'Векторная база Qdrant' : 'Qdrant vector store'}</li>
 			</ul>
 		</div>
 		<div class="card">
-			<h3>MLOps / Infra</h3>
+			<h3>{ru ? 'MLOps и инфраструктура' : 'MLOps / Infra'}</h3>
 			<ul>
 				<li>CUDA, Docker, Kubernetes, Slurm</li>
 				<li>GitLab CI/CD, Git, Linux, Bash</li>
-				<li>Weights &amp; Biases experiment tracking</li>
-				<li>Distributed inference on NVIDIA GPUs</li>
+				<li>
+					{ru
+						? 'Отслеживание экспериментов в Weights & Biases'
+						: 'Weights & Biases experiment tracking'}
+				</li>
+				<li>
+					{ru ? 'Распределённый инференс на GPU NVIDIA' : 'Distributed inference on NVIDIA GPUs'}
+				</li>
 			</ul>
 		</div>
 		<div class="card">
-			<h3>Data &amp; Backend</h3>
+			<h3>{ru ? 'Данные и бэкенд' : 'Data & Backend'}</h3>
 			<ul>
 				<li>Python, NumPy, Pandas, scikit-learn</li>
-				<li>SQL query optimization</li>
-				<li>FastAPI services</li>
+				<li>{ru ? 'Оптимизация SQL-запросов' : 'SQL query optimization'}</li>
+				<li>{ru ? 'Сервисы на FastAPI' : 'FastAPI services'}</li>
 			</ul>
 		</div>
 		<div class="card">
-			<h3>Languages</h3>
+			<h3>{ru ? 'Языки' : 'Languages'}</h3>
 			<ul>
-				<li>English (C1, confirmed)</li>
-				<li>Russian (native)</li>
+				<li>{ru ? 'Английский (подтверждённый C1)' : 'English (C1, confirmed)'}</li>
+				<li>{ru ? 'Русский (родной)' : 'Russian (native)'}</li>
 			</ul>
 		</div>
 		<div class="card">
-			<h3>Soft Skills</h3>
+			<h3>{ru ? 'Личные качества' : 'Soft Skills'}</h3>
 			<ul>
-				<li>Adaptability</li>
-				<li>Accountability</li>
-				<li>Enthusiasm</li>
+				<li>{ru ? 'Адаптивность' : 'Adaptability'}</li>
+				<li>{ru ? 'Ответственность' : 'Accountability'}</li>
+				<li>{ru ? 'Энтузиазм' : 'Enthusiasm'}</li>
 			</ul>
 		</div>
 	</div>

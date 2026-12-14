@@ -15,6 +15,19 @@
 		let frame = 0;
 		let time = 0;
 		let last = 0;
+		let targetX = 0,
+			targetY = 0,
+			xShift = 0,
+			yShift = 0;
+		const resetPointer = () => {
+			targetX = 0;
+			targetY = 0;
+		};
+		const point = (event: PointerEvent) => {
+			if (paused || motion.matches || event.pointerType !== 'mouse') return;
+			targetX = event.clientX / width - 0.5;
+			targetY = event.clientY / height - 0.5;
+		};
 
 		// A fixed field of points keeps the sky still while the contours move.
 		const stars = Array.from({ length: 154 }, () => ({
@@ -25,7 +38,7 @@
 
 		function draw(c: CanvasRenderingContext2D) {
 			c.clearRect(0, 0, width, height);
-			const menuSpace = width <= 920 ? 154 : 64;
+			const menuSpace = width <= 1080 ? 173 : 64;
 			for (const star of stars) {
 				if (Math.abs(star.y - 0.5) * height < menuSpace) continue;
 				c.fillStyle = 'rgba(255,235,201,' + (0.13 + star.size * 0.48) + ')';
@@ -47,7 +60,7 @@
 				width * 0.29,
 				Math.max(34, (height / 2 - menuSpace + 20) / 1.3)
 			);
-			const offset = 0.42 * Math.sin(time);
+			const offset = 0.42 * Math.sin(time) + xShift * 0.9;
 			for (let row = 0; row < 38; row++) {
 				const depth = row / 37;
 				const phase = depth * 3.2;
@@ -60,7 +73,7 @@
 						0.35 * Math.cos(x * 8.5 - 1.24 + phase + offset) +
 						0.15 * Math.sin(x * 15 + phase * 1.7 + time) +
 						0.12 * Math.cos(x * 5 + phase - time * 0.7);
-					const y = height - amplitude * (0.69 - 0.95 * depth + wave);
+					const y = height - amplitude * (0.69 - 0.95 * depth + wave - yShift * 0.22 * (1 - depth));
 					c.lineTo(x * width, y);
 					if (row % 6 === 0 && i % 5 === 0) {
 						const size = 1.3 + Math.sin(i + row + time) * 0.55;
@@ -74,8 +87,13 @@
 
 		const animate = (now: number) => {
 			frame = 0;
-			if (paused || document.hidden || motion.matches) return;
+			if (paused || document.hidden || motion.matches) {
+				resetPointer();
+				return;
+			}
 			if (now - last >= 1000 / 30) {
+				xShift += (targetX - xShift) * 0.1;
+				yShift += (targetY - yShift) * 0.1;
 				time += Math.min(60, now - last) * 0.00029;
 				draw(ctx);
 				last = now;
@@ -99,11 +117,15 @@
 		resize();
 		const observer = new ResizeObserver(resize);
 		observer.observe(canvas);
+		window.addEventListener('pointermove', point, { passive: true });
+		document.documentElement.addEventListener('pointerleave', resetPointer);
 		motion.addEventListener('change', refresh);
 		document.addEventListener('visibilitychange', refresh);
 		return () => {
 			cancelAnimationFrame(frame);
 			observer.disconnect();
+			window.removeEventListener('pointermove', point);
+			document.documentElement.removeEventListener('pointerleave', resetPointer);
 			motion.removeEventListener('change', refresh);
 			document.removeEventListener('visibilitychange', refresh);
 		};

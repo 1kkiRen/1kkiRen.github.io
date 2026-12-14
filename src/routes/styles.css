@@ -155,7 +155,7 @@ body {
 	transform: translate(0.7rem, 0.7rem);
 }
 .portrait:hover img {
-	transform: translate(-0.25rem, -0.25rem);
+	transform: translate(-0.25rem, -0.25rem) rotate(-0.65deg) scale(1.012);
 }
 
 .skills .card,
@@ -273,7 +273,7 @@ body {
 	background: linear-gradient(var(--cream), var(--navy));
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1080px) {
 	:root {
 		--bar: 4.25rem;
 	}
@@ -288,5 +288,55 @@ body {
 	.portfolio *::after {
 		transition: none !important;
 		animation: none !important;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.arrive:not(:focus-within) {
+		animation: arrive 0.56s cubic-bezier(0.22, 0.72, 0.28, 1) var(--delay, 0ms) backwards;
+	}
+	@keyframes arrive {
+		from {
+			opacity: 0;
+			translate: 0 16px;
+		}
+		to {
+			opacity: 1;
+			translate: 0 0;
+		}
+	}
+	.portfolio .btn svg {
+		transition: transform 0.28s;
+	}
+	.portfolio .btn:hover svg {
+		transform: translateY(3px);
+	}
+	.portfolio .btn:active {
+		transform: scale(0.97);
+	}
+	.portfolio :is(.links, .other-projects, .timeline) a,
+	footer a {
+		transition: text-underline-offset 0.25s, color 0.25s;
+	}
+	.portfolio :is(.links, .other-projects, .timeline) a:hover {
+		text-underline-offset: 0.4em;
+	}
+	footer a span {
+		display: inline-block;
+		transition: transform 0.3s;
+	}
+	footer a:hover span {
+		transform: translateY(-3px);
+	}
+}
+:lang(ru) .home h1 {
+	font-size: clamp(2.1rem, 4.35vw, 3.8rem);
+}
+@media (max-width: 760px) {
+	:lang(ru) .home h1 {
+		font-size: clamp(1.72rem, 8.35vw, 3.4rem);
+	}
+	:lang(ru) .home .actions .btn {
+		padding-inline: 0.75rem;
 	}
 }

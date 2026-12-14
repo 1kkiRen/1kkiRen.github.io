@@ -1,14 +1,20 @@
+<script lang="ts">
+	import { page } from '$app/stores';
+	$: ru = $page.params.lang === 'ru';
+</script>
+
 <section class="contact" id="contact-section">
 	<div class="title">
-		<h2>Contact Me</h2>
+		<h2>{ru ? 'Связаться со мной' : 'Contact Me'}</h2>
 		<p>
-			Open to research collaborations and engineering roles in NLP, LLM fine-tuning, and tokenizer
-			work.
+			{ru
+				? 'Открыт к совместным исследованиям и инженерным проектам в области NLP, дообучения языковых моделей и токенизации.'
+				: 'Open to research collaborations and engineering roles in NLP, LLM fine-tuning, and tokenizer work.'}
 		</p>
 	</div>
 	<div class="content">
 		<article>
-			<h3>Direct Email</h3>
+			<h3>{ru ? 'Почта' : 'Direct Email'}</h3>
 			<a class="btn primary" href="mailto:1kkiren@mail.ru?subject=Portfolio" id="email"
 				>1kkiren@mail.ru</a
 			>

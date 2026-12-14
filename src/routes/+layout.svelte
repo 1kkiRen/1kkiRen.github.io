@@ -3,6 +3,10 @@
 	import '@fontsource-variable/montserrat';
 	import Footer from './Footer.svelte';
 	import './styles.css';
+	import { afterNavigate } from '$app/navigation';
+	afterNavigate(({ to }) => {
+		document.documentElement.lang = to?.params?.lang === 'ru' ? 'ru' : 'en';
+	});
 </script>
 
 <svelte:head>
